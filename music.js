@@ -10,7 +10,7 @@
     // phones only allow sound that begins with a tap, so begin muted now and bring it up when the card shows
     a.muted=true;a.play().catch(()=>{});
     const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if(!still){roll.volume=.85;roll.play().catch(()=>{});}
+    if(!still){roll.volume=1;roll.play().catch(()=>{});}
     setTimeout(()=>{if(on&&!document.hidden){a.currentTime=0;play();}},still?0:2500);
     setTimeout(()=>{b.hidden=false;},still?0:2900);
   });
