@@ -116,6 +116,15 @@ footer::after{content:"";position:absolute;inset:0 0 50px;pointer-events:none;ba
 .bow .t span{display:block;font:600 14px/1.25 Garamond,serif;letter-spacing:.02em}
 @keyframes tap{50%{scale:1.05}}
 
+/* sound button */
+#sound{position:fixed;top:12px;left:max(12px,calc(50% - var(--w)/2 + 12px));z-index:8;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #ffffff80;border-radius:50%;color:#fff8ea;cursor:pointer;background:linear-gradient(135deg,#b3141fd9,#6e1016bf);-webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7);box-shadow:0 6px 18px #0008,inset 0 1px 0 #ffffff66;animation:arrive .6s ease both}
+#sound[hidden]{display:none}
+#sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#sound .off,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=false] .off{display:inline}
+#sound:active{scale:.93}
+@keyframes arrive{from{opacity:0;scale:.6}}
+
 /* turning jaapi and burning diya over the painted ones */
 .hero>img.spin{position:absolute;left:37.28%;top:2.575%;width:25.6%;height:auto;filter:drop-shadow(0 0 8px #3a1c0a66);animation:spin 40s linear infinite}
 #diya{position:absolute;left:73.14%;top:65.25%;width:14.88%;height:12.71%;pointer-events:none}
@@ -146,7 +155,7 @@ body.en .words>.venue{font-size:2.5cqw}
 .words>.sign{height:7.2cqw;font-size:.93em;margin-top:1cqw}
 
 /* phones: narrower card so the background shows on both sides */
-@media (max-width:600px){main{max-width:86%}#lang{right:calc(7% + 8px)}}
+@media (max-width:600px){main{max-width:86%}#lang{right:calc(7% + 8px)}#sound{left:calc(7% + 8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -181,6 +190,8 @@ body.en .words>.venue{font-size:2.5cqw}
     <span class="bow"><span class="band l"></span><span class="band r"></span><svg aria-hidden="true"></svg><img src="jaapi.webp" width="420" height="420" alt=""><span class="t">খুলিবলৈ স্পৰ্শ কৰক<span lang="en">Tap to open</span></span></span>
   </span>
 </button>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button id="sound" type="button" aria-pressed="false" aria-label="Play music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
 <canvas id="twinkle" aria-hidden="true"></canvas>
 <main>
 <section class="hero">
@@ -310,5 +321,6 @@ if(!still){
 </script>
 <script src="bow.js"></script>
 <script src="glitch.js"></script>
+<script src="music.js"></script>
 </body>
 </html>
